@@ -2375,7 +2375,31 @@ a:hover {
   transition: transform 0.25s ease;
 }
 .product-img-wrap .img-switch {
+  position: absolute;
+  top: 10px;
+  right: 10px;
   z-index: 5;
+  display: inline-flex;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.product-img-wrap .img-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.product-img-wrap .img-switch-btn.active {
+  background: var(--pine, #244236);
+  color: #f6f3ec;
 }
 .slot-select {
   padding-right: 28px;
