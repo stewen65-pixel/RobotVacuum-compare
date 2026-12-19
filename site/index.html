@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>掃地機器人候選清單（2 萬以下）｜台灣官方規格與並列比較</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244236'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%23f6f3ec' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23f6f3ec'/%3E%3Cpath d='M10 21h12' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1600" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="10" r="2.2"/>
+              <path d="M8 16h8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">
+              掃地機器人候選清單
+              <span class="verified-chip">台灣 2 萬以下熱門精選</span>
+            </h1>
+            <p class="brand-sub" id="header-meta">載入中...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-sm btn-clay" href="add.html" id="header-add-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            新增機型
+          </a>
+          <a class="pending-note" id="header-pending-badge" href="add.html#pending-section" title="檢視大家送出的待收錄候選機型清單">
+            待加入 0 台
+          </a>
+          <button class="btn btn-sm btn-primary" id="header-go-compare" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M16 21h5v-5M8 21H3v-5M12 3v18"/></svg>
+            並列比較機型
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="主要檢視模式">
+        <button class="nav-tab active" data-view="catalog" role="tab" aria-selected="true">
+          卡片總覽
+          <span class="tab-count" id="count-catalog">10</span>
+        </button>
+        <button class="nav-tab" data-view="compare" role="tab" aria-selected="false">
+          並列比較（2–4 台）
+          <span class="tab-count" id="count-compare" style="display:none;">0</span>
+        </button>
+        <button class="nav-tab" data-view="matrix" role="tab" aria-selected="false">
+          完整規格總表
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- VIEW 1: CATALOG -->
+    <section id="view-catalog" class="view-panel active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" class="search-input" type="search" placeholder="搜尋品牌、型號、滾筒洗地、熱水洗、零纏繞、超薄、PTT 口碑、筆記..." />
+          </div>
+          <div class="pill-group" id="category-pills"></div>
+          <select id="sort-select" class="sort-select" aria-label="排序方式">
+            <option value="order" selected>排序：預設推薦順序</option>
+            <option value="newest">排序：反向順序</option>
+            <option value="price-asc">參考售價：低 → 高</option>
+            <option value="price-desc">參考售價：高 → 低</option>
+            <option value="suction-desc">最大吸力：高 → 低</option>
+            <option value="height-asc">機身高度：最薄 → 高</option>
+            <option value="hotwash-desc">熱水洗溫度：高 → 低</option>
+            <option value="battery-desc">電池容量：大 → 小</option>
+          </select>
+        </div>
+        <div class="toolbar-row">
+          <div class="pill-group" id="feature-toggles">
+            <button class="pill" data-filter="hotWash75" type="button">🔥 75°C+ 熱水洗烘</button>
+            <button class="pill" data-filter="slim100" type="button">📏 超薄 &lt;100mm 鑽沙發</button>
+            <button class="pill" data-filter="extArm" type="button">🦾 機械臂貼邊</button>
+            <button class="pill" data-filter="antiTangle" type="button">✂️ 零纏繞防卡毛</button>
+            <button class="pill" data-filter="aiCam" type="button">👁️ AI 鏡頭避障</button>
+            <button class="pill" data-filter="under12k" type="button">💰 1.2 萬以下</button>
+            <button class="pill" data-filter="globalDim" type="button">📐 全部切換顯示尺碼圖</button>
+          </div>
+        </div>
+        <div class="toolbar-meta">
+          <span id="filter-summary">顯示全部 10 台候選機型</span>
+          <span>提示：每張卡片右上角可即時切換「外觀 / 尺碼圖」，點圖可放大檢視</span>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 2: SIDE-BY-SIDE COMPARE -->
+    <section id="view-compare" class="view-panel">
+      <div class="compare-header-card">
+        <div class="compare-controls-top">
+          <div class="preset-row">
+            <span class="preset-label">快速比較組合：</span>
+            <button class="pill preset-btn" data-preset="roborock-qrevo-c-pro,xiaomi-robot-vacuum-5-pro,ecovacs-deebot-t80s-plus,dreame-l30s-pro-ultra" type="button">🔥 1.5 萬主流 4 強對決</button>
+            <button class="pill preset-btn" data-preset="xiaomi-robot-vacuum-5-pro,xiaomi-robot-vacuum-5,roborock-qrevo-c-pro,ecovacs-deebot-t80s-plus" type="button">📏 超薄鑽沙發 4 強</button>
+            <button class="pill preset-btn" data-preset="roborock-qrevo-l,ecovacs-deebot-n30-pro-omni,narwal-freo-z10,tapo-rv30-max-plus" type="button">💰 萬元級高 CP 4 選</button>
+            <button class="pill preset-btn" data-preset="xiaomi-robot-vacuum-5-pro,mova-p50-pro-ultra" type="button">👁️ AI 視覺避障雙雄</button>
+            <button class="pill preset-btn" data-preset="ecovacs-deebot-t80s-plus,narwal-freo-z10,mova-p50-pro-ultra" type="button">🧽 拖地潔淨力 3 強</button>
+          </div>
+          <div class="pill-group">
+            <label class="pill" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="diff-only-toggle" />
+              僅看差異項目
+            </label>
+            <button class="btn btn-sm" id="add-slot-btn" type="button">＋ 新增比較欄位</button>
+            <button class="btn btn-sm" id="copy-md-btn" type="button">複製 Markdown 比較表</button>
+          </div>
+        </div>
+        <div class="compare-slots" id="compare-slots"></div>
+      </div>
+
+      <div id="compare-scale-wrap"></div>
+      <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </section>
+
+    <!-- VIEW 3: FULL VERTICAL SPEC LIST -->
+    <section id="view-matrix" class="view-panel">
+      <div class="toolbar">
+        <div class="toolbar-row" style="justify-content:space-between;">
+          <div>
+            <strong>所有候選掃地機器人完整規格總表</strong>
+            <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px;">資料皆核對台灣原廠／總代理官網規格，均為 NT$20,000 以下主流口碑機種</span>
+          </div>
+          <div class="pill-group">
+            <select id="matrix-sort-select" class="sort-select" style="margin-left:0;" aria-label="總表排序">
+              <option value="order" selected>排序：預設推薦順序</option>
+              <option value="price-asc">參考售價：低 → 高</option>
+              <option value="suction-desc">最大吸力：高 → 低</option>
+              <option value="height-asc">機身高度：最薄 → 高</option>
+              <option value="hotwash-desc">熱水洗溫度：高 → 低</option>
+              <option value="battery-desc">電池容量：大 → 小</option>
+            </select>
+            <button class="btn btn-sm" id="export-csv-btn" type="button">匯出 CSV</button>
+            <button class="btn btn-sm" id="export-json-btn" type="button">匯出 JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="vspec-list" id="matrix-list"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker" id="detail-kicker"></div>
+          <h2 id="detail-title" style="margin:4px 0 0;font-size:1.2rem;"></h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-sm btn-primary" id="detail-compare-btn" type="button">＋ 加入比較</button>
+          <button class="modal-close" id="detail-close" type="button" aria-label="關閉">×</button>
+        </div>
+      </div>
+      <div class="modal-content" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="關閉預覽">×</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-controls" id="lightbox-controls">
+        <button class="btn btn-sm" id="lightbox-prev" type="button">← 上一張</button>
+        <button class="btn btn-sm" id="lightbox-next" type="button">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/vacuums.js?v=20261219-1600"></script>
+  <script src="app.js?v=20261219-1600"></script>
+</body>
+</html>

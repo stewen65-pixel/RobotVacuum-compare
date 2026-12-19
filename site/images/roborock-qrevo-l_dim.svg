@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5ef"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dfe5e2"/>
+    </linearGradient>
+    <linearGradient id="dockGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3e8e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="16" fill="url(#bg)"/>
+  <g stroke="#d8d4c8" stroke-width="0.6" opacity="0.6">
+    <line x1="28" y1="68" x2="692" y2="68"/>
+    <line x1="360" y1="78" x2="360" y2="332" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Header -->
+  <text x="30" y="34" font-family="Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#1e2d27">Roborock 石頭科技 Qrevo L</text>
+  <text x="30" y="54" font-family="JetBrains Mono, monospace" font-size="12" fill="#52665e">機身與基座等比例尺碼藍圖（單位：mm）</text>
+  <rect x="520" y="18" width="170" height="34" rx="17" fill="#244236"/>
+  <text x="605" y="40" text-anchor="middle" font-family="JetBrains Mono, sans-serif" font-size="13" font-weight="600" fill="#f6f3ec">10,000 Pa</text>
+
+  <!-- Left Panel: Robot Height vs 100mm Sofa Clearance -->
+  <text x="195" y="92" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" fill="#244236">主機側視高度 vs 100mm 沙發參考線</text>
+  <!-- Floor line -->
+  <line x1="40" y1="290" x2="345" y2="290" stroke="#244236" stroke-width="2"/>
+  <!-- 100mm Sofa reference line -->
+  <line x1="40" y1="175.0" x2="345" y2="175.0" stroke="#1f6f54" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="169.0" font-family="Noto Sans TC, sans-serif" font-size="11" font-weight="600" fill="#1f6f54">100mm 常見沙發離地線</text>
+
+  <!-- Robot side silhouette -->
+  <rect x="75" y="197.0" width="240" height="93.0" rx="12" fill="url(#bodyGrad)" stroke="#244236" stroke-width="2"/>
+  <!-- LiDAR turret (retracted if <= 90mm) -->
+  <rect x="161" y="179.0" width="68" height="20" rx="6" fill="#244236" opacity="0.9"/>
+  <rect x="95" y="213.0" width="44" height="12" rx="4" fill="#244236" opacity="0.18"/>
+  <!-- Height dimension callout -->
+  <line x1="329" y1="179.0" x2="329" y2="290" stroke="#244236" stroke-width="1.5"/>
+  <line x1="323" y1="179.0" x2="335" y2="179.0" stroke="#244236" stroke-width="1.5"/>
+  <line x1="323" y1="290" x2="335" y2="290" stroke="#244236" stroke-width="1.5"/>
+  <text x="337" y="238.5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#244236">96.5</text>
+  <text x="195" y="312" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="600" fill="#1f6f54">可鑽入 100mm 沙發底（剩餘 3.5mm）</text>
+  <text x="195" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#52665e">主機：350 × 353 × 96.5 mm</text>
+
+  <!-- Right Panel: Base Station Elevation -->
+  <text x="540" y="92" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700" fill="#244236">全能基座尺寸比例（寬 × 深 × 高）</text>
+  <line x1="385" y1="290" x2="690" y2="290" stroke="#244236" stroke-width="2"/>
+  <rect x="460.5" y="108.4" width="119.0" height="181.6" rx="10" fill="url(#dockGrad)" stroke="#244236" stroke-width="2"/>
+  <!-- Dock bay opening -->
+  <rect x="479.5" y="239.1" width="80.9" height="50.9" rx="4" fill="#244236" opacity="0.16"/>
+  <!-- Dock height callout -->
+  <line x1="593.5" y1="108.4" x2="593.5" y2="290" stroke="#244236" stroke-width="1.5"/>
+  <line x1="587.5" y1="108.4" x2="599.5" y2="108.4" stroke="#244236" stroke-width="1.5"/>
+  <line x1="587.5" y1="290" x2="599.5" y2="290" stroke="#244236" stroke-width="1.5"/>
+  <text x="603.5" y="203.2" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#244236">高 519</text>
+  <text x="540" y="312" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#244236">寬 340 × 深 487 × 高 519 mm</text>
+  <text x="540" y="330" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11" fill="#52665e">建議上方預留 250mm 方便提水箱</text>
+
+  <!-- Footer Summary Bar -->
+  <rect x="28" y="354" width="664" height="46" rx="10" fill="#ffffff" stroke="#d8d4c8" stroke-width="1"/>
+  <text x="48" y="382" font-family="Noto Sans TC, sans-serif" font-size="12.5" font-weight="600" fill="#244236">💰 NT$10,999   |   🔥 無熱水洗   |   💧 清水 4L / 塵袋 2.7L   |   🔋 5200 mAh</text>
+</svg>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新增機型｜掃地機器人候選清單（2 萬以下）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244236'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%23f6f3ec' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23f6f3ec'/%3E%3Cpath d='M10 21h12' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1600" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner" style="padding-bottom:14px;">
+      <div class="header-top" style="padding-bottom:0;">
+        <div class="brand-block">
+          <a href="index.html" class="brand-mark" aria-label="返回掃地機器人候選清單" style="text-decoration:none;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="10" r="2.2"/>
+              <path d="M8 16h8"/>
+            </svg>
+          </a>
+          <div>
+            <h1 class="brand-title">新增掃地機器人到候選清單</h1>
+            <p class="brand-sub">貼上台灣原廠／總代理官網商品頁網址並填寫暱稱即可送出，免登入、所有人同步可見，系統每 5 分鐘自動查證上架</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="index.html">← 返回候選清單與比較</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="add-container">
+    <div class="add-rule-banner">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+        為什麼一定要貼「台灣原廠或總代理官網」？
+      </h2>
+      <p>
+        同一型號掃地機器人在中國版、國際版與台灣公司貨間常存在<strong>電壓（110V）、APP 鎖區、吸力標示與上下水配件差異</strong>。
+        為確保比較數據精準可信，本頁強制以<strong>台灣原廠／合法總代理官網商品頁</strong>作為唯一依據，送出後由雲端每 5 分鐘自動查證完整規格、產製尺碼藍圖並上架至全站與 Google Sheet。
+      </p>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="step-card" id="step-1">
+      <div class="step-head">
+        <span class="step-badge">1</span>
+        <h3>貼上「台灣原廠／總代理官網」單一機型介紹頁網址（必填）</h3>
+      </div>
+
+      <div>
+        <label class="field-label" for="official-url-input">台灣官方商品頁 / 規格頁 URL</label>
+        <div class="url-row">
+          <input
+            id="official-url-input"
+            class="field-input"
+            style="flex:1 1 320px;"
+            type="url"
+            placeholder="例如：https://taiwan.roborock.com/pages/roborock-qrevo-c-pro 或 https://www.mi.com/tw/product/..."
+            autocomplete="off"
+          />
+          <button id="verify-url-btn" class="btn btn-primary" type="button">驗證官方頁面</button>
+        </div>
+        <p class="field-hint">
+          僅接受原廠或台灣總代理官網的「單一機型頁面」；不接受 YouTube、PTT、Dcard、Mobile01、社群貼文、二手平台或縮網址。
+        </p>
+      </div>
+
+      <div id="url-alert" class="alert-box"></div>
+
+      <details style="font-size:0.82rem;color:var(--ink-secondary);">
+        <summary style="cursor:pointer;font-weight:600;color:var(--pine);">台灣主流掃地機器人原廠／總代理官網快速連結</summary>
+        <div class="brand-chips" style="margin-top:10px;" id="brand-directory"></div>
+      </details>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-card is-locked" id="step-2">
+      <div class="step-head">
+        <span class="step-badge">2</span>
+        <h3>核對台灣官方頁面資訊</h3>
+      </div>
+
+      <div id="preview-wrap">
+        <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);">完成步驟 1 驗證後，這裡會顯示官方頁面標題與網域驗證結果。</p>
+      </div>
+
+      <div id="dup-alert" class="alert-box"></div>
+
+      <label class="confirm-check" id="confirm-label">
+        <input type="checkbox" id="confirm-official-cb" disabled />
+        <span>
+          我已核對上方的<strong>官方頁面標題與網址</strong>，確認這就是要新增的台灣公司貨機型（建議預算 NT$20,000 以下或註明促銷價）。
+        </span>
+      </label>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-card is-locked" id="step-3">
+      <div class="step-head">
+        <span class="step-badge">3</span>
+        <h3>填寫推薦人暱稱、版本／參考價與筆記並送出</h3>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label" for="submitter-input">推薦人暱稱 <span style="color:var(--danger);">* 必填</span></label>
+          <input id="submitter-input" class="field-input" type="text" placeholder="例如：Stewen、小明" maxlength="40" required />
+          <p class="field-hint">此暱稱會顯示在候選清單與待收錄清單的「推薦人」欄位</p>
+        </div>
+        <div>
+          <label class="field-label" for="tw-trim-input">指定版本 / 台灣參考價（選填）</label>
+          <input id="tw-trim-input" class="field-input" type="text" placeholder="例如：水箱版 / NT$14,999（未填則採官網標準水箱版）" maxlength="100" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="pros-input">吸引你的優點／想比較的原因（選填）</label>
+        <textarea id="pros-input" class="field-textarea" rows="3" placeholder="例如：超薄機身可鑽沙發底、有熱水洗烘、PTT 網友實測毛髮不纏繞..."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label" for="cons-input">目前擔心的缺點或想確認的地方（選填）</label>
+        <textarea id="cons-input" class="field-textarea" rows="2" placeholder="例如：想確認基座高度、APP 穩定度、避障能力或副廠耗材好不好買..."></textarea>
+      </div>
+
+      <div class="submit-actions">
+        <button id="submit-request-btn" class="btn btn-primary" type="button" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          送出新增申請（免登入）
+        </button>
+        <button id="copy-request-btn" class="btn" type="button" disabled>
+          複製已驗證申請卡文字
+        </button>
+      </div>
+      <div id="submit-feedback" class="alert-box"></div>
+      <p class="field-hint" style="margin:0;">
+        送出後即刻進入下方「共享待收錄清單」，系統每 5 分鐘自動巡檢並查證上架，完成後狀態會自動轉為「已收錄上線」。
+      </p>
+    </section>
+
+    <div id="submit-result-banner" class="alert-box"></div>
+
+    <!-- Live Pending / Recent Requests Feed -->
+    <section class="step-card" id="pending-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div class="step-head">
+          <span class="step-badge" style="background:var(--clay);">★</span>
+          <h3>目前共享待收錄／近期新增申請</h3>
+        </div>
+        <button id="refresh-requests-btn" class="btn btn-sm" type="button">重新整理</button>
+      </div>
+      <div id="pending-requests" class="request-list">
+        <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">讀取中...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/vacuums.js?v=20261219-1600"></script>
+  <script src="add.js?v=20261219-1600"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+name: Check Pending Robot Vacuum Submissions & Notes (Silent)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 1 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check-inbox:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Worker Digest & Pending Requests
+        env:
+          WORKER_API_BASE: https://robotvacuum-compare-api.stewen65.workers.dev
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          api_base = os.environ["WORKER_API_BASE"].rstrip("/")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
+          def write_summary(md):
+              print(md)
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as f:
+                      f.write(md + "\n")
+          try:
+              req = urllib.request.Request(f"{api_base}/api/digest", headers={"User-Agent": "robotvacuum-patrol/1.0"})
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+          except Exception as exc:
+              write_summary(f"## 🤖 掃地機器人候選清單定時巡檢\n\n- 暫時無法連上 `{api_base}/api/digest`：`{exc}`\n")
+              raise SystemExit(0)
+          pending = data.get("recent_pending") or []
+          dig = data.get("digest") or {}
+          lines = [
+              "## 🤖 掃地機器人候選清單靜默巡檢報告",
+              "",
+              f"- **待收錄機型**：**{data.get('pending_count', 0)}** 筆",
+              f"- **雲端優缺點筆記**：**{data.get('total_notes_count', 0)}** 則",
+              f"- **Worker 最後紀錄時間**：`{dig.get('last_checked_at') or '尚未執行'}`",
+              f"- **自動喚醒狀態**：`{data.get('channels_configured', {}).get('auto_ingest_dispatch')}`",
+              "",
+          ]
+          if pending:
+              lines.append("| 編號 | 機型 | 推薦人 | 官方連結 |")
+              lines.append("| --- | --- | --- | --- |")
+              for r in pending:
+                  lines.append(f"| `{r.get('id','')}` | {r.get('title','—')} | {r.get('submitter','匿名')} | {r.get('official_url','')} |")
+          else:
+              lines.append("✅ 目前沒有待收錄的新機型申請。")
+          write_summary("\n".join(lines))
+          PY
