@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-1610" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1830" />
 </head>
 <body>
   <header class="site-header">
@@ -31,6 +31,10 @@
           </div>
         </div>
         <div class="header-actions">
+          <a class="btn btn-sm" href="brands.html" id="header-brands-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            品牌與資安指南
+          </a>
           <a class="btn btn-sm btn-clay" href="add.html" id="header-add-item">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             新增機型
@@ -48,7 +52,7 @@
       <nav class="nav-tabs" role="tablist" aria-label="主要檢視模式">
         <button class="nav-tab active" data-view="catalog" role="tab" aria-selected="true">
           卡片總覽
-          <span class="tab-count" id="count-catalog">10</span>
+          <span class="tab-count" id="count-catalog">12</span>
         </button>
         <button class="nav-tab" data-view="compare" role="tab" aria-selected="false">
           並列比較（2–4 台）
@@ -94,7 +98,7 @@
           </div>
         </div>
         <div class="toolbar-meta">
-          <span id="filter-summary">顯示全部 10 台候選機型</span>
+          <span id="filter-summary">顯示全部 12 台候選機型</span>
           <span>提示：每張卡片右上角可即時切換「外觀 / 尺碼圖」，點圖可放大檢視</span>
         </div>
       </div>
@@ -109,6 +113,7 @@
           <div class="preset-row">
             <span class="preset-label">快速比較組合：</span>
             <button class="pill preset-btn" data-preset="roborock-qrevo-c-pro,xiaomi-robot-vacuum-5-pro,ecovacs-deebot-t80s-plus,dreame-l30s-pro-ultra" type="button">🔥 1.5 萬主流 4 強對決</button>
+            <button class="pill preset-btn" data-preset="lg-cordzero-r5t,hobot-legee-d8,tapo-rv30-max-plus" type="button">🛡️ 非中系品牌 3 強</button>
             <button class="pill preset-btn" data-preset="xiaomi-robot-vacuum-5-pro,xiaomi-robot-vacuum-5,roborock-qrevo-c-pro,ecovacs-deebot-t80s-plus" type="button">📏 超薄鑽沙發 4 強</button>
             <button class="pill preset-btn" data-preset="roborock-qrevo-l,ecovacs-deebot-n30-pro-omni,narwal-freo-z10,tapo-rv30-max-plus" type="button">💰 萬元級高 CP 4 選</button>
             <button class="pill preset-btn" data-preset="xiaomi-robot-vacuum-5-pro,mova-p50-pro-ultra" type="button">👁️ AI 視覺避障雙雄</button>
@@ -188,7 +193,7 @@
     </div>
   </div>
 
-  <script src="data/vacuums.js?v=20261219-1610"></script>
-  <script src="app.js?v=20261219-1610"></script>
+  <script src="data/vacuums.js?v=20261219-1830"></script>
+  <script src="app.js?v=20261219-1830"></script>
 </body>
 </html>
