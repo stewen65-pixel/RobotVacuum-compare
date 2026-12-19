@@ -2352,6 +2352,7 @@ a:hover {
 .product-img-wrap {
   position: relative;
   aspect-ratio: 4 / 3;
+  width: 100%;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -2359,14 +2360,26 @@ a:hover {
   justify-content: center;
   cursor: zoom-in;
   overflow: hidden;
+  box-sizing: border-box;
 }
 .product-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
   padding: 12px;
+  box-sizing: border-box;
   background: #ffffff;
   transition: transform 0.25s ease;
+}
+.product-img-wrap .img-switch {
+  z-index: 5;
+}
+.slot-select {
+  padding-right: 28px;
+  text-overflow: ellipsis;
 }
 .product-img-wrap:hover img {
   transform: scale(1.03);
