@@ -9,7 +9,7 @@
   "kv_namespaces": [
     {
       "binding": "VACUUM_KV",
-      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+      "id": "ba3e1315cb1c494687509d8a80ff9af2"
     }
   ],
   "triggers": {
